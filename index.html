@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mark Jastine - E-commerce VA Specialist</title>
+  <link rel="icon" type="image/png" href="images/final fav.png" />
+
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Swiper -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha512‑…(hash)…"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <script defer src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4F46E5',
+            secondary: '#10B981',
+            accent: '#F59E0B',
+            dark: '#1F2937',
+            light: '#F9FAFB'
+          },
+          fontFamily: {
+            'sans': ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --primary: #4F46E5;
+      --accent: #F59E0B;
+    }
+
+    .profile-header{
+      background: linear-gradient(rgba(118, 113, 206, 0.9), rgba(61, 58, 102, 0.8)), url('images/pexels-negativespace-34577.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .nav-scroll { background: rgba(255,255,255,0.9); backdrop-filter: blur(6px); box-shadow: 0 8px 30px rgba(10,10,20,0.06); }
+
+    /* small Swiper control polishing */
+    .swiper-button-prev,
+    .swiper-button-next {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.95);
+      box-shadow: 0 8px 20px rgba(16,24,40,0.06);
+      color: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .will-fade { opacity: 0; transform: translateY(18px); transition: opacity 700ms cubic-bezier(.2,.9,.2,1), transform 700ms cubic-bezier(.2,.9,.2,1); }
+    .faded-in { opacity: 1; transform: translateY(0); }
+
+    .card-border { border: 1px solid rgba(20,20,30,0.04); background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.99)); }
+  </style>
+</head>
+<body class="font-sans text-dark bg-white">
+
+  <!-- NAV -->
+  <nav id="navbar" class="fixed w-full z-50 py-4">
+    <div class="max-w-6xl mx-auto px-6 flex items-center justify-between">
+      <a href="#" class="text-2xl font-bold text-slate-900">Mark<span class="text-accent">J</span></a>
+
+      <div class="hidden md:flex items-center space-x-8 text-slate-700">
+        <a href="#home" class="group relative text-slate-700 hover:text-slate-900">
+  Home
+  <span class="absolute left-0 -bottom-1 h-[2px] w-0 bg-slate-900 transition-all duration-300 group-hover:w-full"></span>
+</a>
+
+<a href="#services" class="group relative text-slate-700 hover:text-slate-900">
+  Services
+  <span class="absolute left-0 -bottom-1 h-[2px] w-0 bg-slate-900 transition-all duration-300 group-hover:w-full"></span>
+    </a>
+
+    <a href="#skills" class="group relative text-slate-700 hover:text-slate-900">
+      Skills
+      <span class="absolute left-0 -bottom-1 h-[2px] w-0 bg-slate-900 transition-all duration-300 group-hover:w-full"></span>
+    </a>
+
+    <a href="#portfolio" class="group relative text-slate-700 hover:text-slate-900">
+      Portfolio
+      <span class="absolute left-0 -bottom-1 h-[2px] w-0 bg-slate-900 transition-all duration-300 group-hover:w-full"></span>
+    </a>
+
+    <a href="#about" class="group relative text-slate-700 hover:text-slate-900">
+      About
+      <span class="absolute left-0 -bottom-1 h-[2px] w-0 bg-slate-900 transition-all duration-300 group-hover:w-full"></span>
+    </a>
+
+    <a href="#contact" class="group relative text-slate-700 hover:text-slate-900">
+      Contact
+      <span class="absolute left-0 -bottom-1 h-[2px] w-0 bg-slate-900 transition-all duration-300 group-hover:w-full"></span>
+    </a>
+
+      </div>
+
+      <button id="mobile-menu-button" class="md:hidden text-slate-700">
+        <i class="fas fa-bars text-xl"></i>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white w-full shadow-lg mt-2">
+      <div class="px-6 py-4 flex flex-col space-y-3 text-slate-700">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#skills">Skills</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="profile-header min-h-screen flex items-center pt-16">
+    <div class="max-w-6xl mx-auto px-6 py-20">
+      <div class="flex flex-col md:flex-row items-center gap-10">
+        <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+
+          <h1 class="text-4xl md:text-5xl font-bold text-slate-900 mb-4">Mark Jastine</h1>
+
+          <div class="flex items-center mb-6">
+            <div class="bg-accent text-white px-4 py-1 rounded-full font-semibold mr-4">$3.00/hr</div>
+            <div class="text-slate-700 flex items-center"><i class="fas fa-clock mr-2"></i>30+ hrs/week</div>
+          </div>
+
+          <h2 class="text-2xl md:text-3xl font-semibold text-slate-900 mb-4">E-commerce Product Listing & Research Specialist</h2>
+          <p class="text-slate-800 text-lg mb-6">I'm an E-commerce Product Research and Listing Specialist experienced in eBay, Amazon, and Shopify. I help online sellers grow their businesses by discovering winning products, creating SEO-optimized listings, and enhancing product visibility through precise data and engaging visuals.</p>
+
+          <div class="flex flex-col sm:flex-row gap-4 sm:gap-4">
+            <a href="#portfolio" class="bg-white text-primary px-6 py-3 rounded-lg font-semibold text-center hover:bg-gray-100">View My Work</a>
+            <a href="#contact" class="bg-accent text-white px-6 py-3 rounded-lg font-semibold text-center hover:bg-yellow-600">Contact Me</a>
+          </div>
+        </div>
+
+        <div class="md:w-1/3 flex justify-center will-fade">
+          <div class="relative">
+            <div class="w-64 h-64 bg-white/80 rounded-full flex items-center justify-center border border-gray-100">
+              <div class="w-56 h-56 bg-white/90 rounded-full flex items-center justify-center overflow-hidden">
+                <img src="images/upwork profile.jpg" alt="Mark Jastine S." class="w-full h-full object-cover">
+              </div>
+            </div>
+
+            <div class="absolute -top-4 -right-4 bg-white rounded-lg shadow p-3 w-40">
+              <div class="flex items-center">
+                <div class="w-3 h-3 bg-secondary rounded-full mr-2"></div>
+                <p class="text-sm font-medium">Available Now</p>
+              </div>
+            </div>
+
+            <div class="absolute -bottom-4 -left-4 bg-white rounded-lg shadow p-3 w-40">
+              <div class="flex items-center">
+                <i class="fas fa-globe text-primary mr-2"></i>
+                <p class="text-sm font-medium">Remote Worker - Philippines</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-12 will-fade">
+        <h2 class="text-3xl md:text-4xl font-bold">My <span class="text-primary">Services</span></h2>
+        <p class="text-slate-600 mt-3 max-w-2xl mx-auto">Comprehensive e-commerce support tailored to your business needs</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="card-border rounded-xl p-6 will-fade">
+          <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+            <i class="fas fa-search-dollar text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Product Research</h3>
+          <p class="text-slate-600 mb-4">Data-driven product discovery to identify winning products with high profit potential.</p>
+          <ul class="text-slate-600 space-y-2">
+            <li class="flex items-start"><i class="fas fa-check text-secondary mr-2 mt-1"></i>Product Lead generation</li>
+            <li class="flex items-start"><i class="fas fa-check text-secondary mr-2 mt-1"></i>Market trend analysis</li>
+            <li class="flex items-start"><i class="fas fa-check text-secondary mr-2 mt-1"></i>Competitor research</li>
+            <li class="flex items-start"><i class="fas fa-check text-secondary mr-2 mt-1"></i>Profitability assessment</li>
+            <li class="flex items-start"><i class="fas fa-check text-secondary mr-2 mt-1"></i>Customer demand validation</li>
+            <li class="flex items-start"><i class="fas fa-check text-secondary mr-2 mt-1"></i>Supplier reliability evaluation</li>
+            <li class="flex items-start"><i class="fas fa-check text-secondary mr-2 mt-1"></i>Price competitive analysis</li>
+          </ul>
+        </div>
+
+        <div class="card-border rounded-xl p-6 will-fade">
+          <div class="w-14 h-14 bg-secondary/10 rounded-lg flex items-center justify-center mb-4">
+            <i class="fas fa-file-alt text-secondary text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">Product Listing</h3>
+          <p class="text-slate-600 mb-4">SEO-optimized listings that convert browsers into buyers across multiple platforms.</p>
+          <ul class="text-slate-600 space-y-2">
+            <li class="flex items-start"><i class="fas fa-check text-primary mr-2 mt-1"></i>Title & description optimization</li>
+            <li class="flex items-start"><i class="fas fa-check text-primary mr-2 mt-1"></i>Keyword research & implementation</li>
+            <li class="flex items-start"><i class="fas fa-check text-primary mr-2 mt-1"></i>Platform-specific formatting</li>
+            <li class="flex items-start"><i class="fas fa-check text-primary mr-2 mt-1"></i>Image enhancement</li>
+            <li class="flex items-start"><i class="fas fa-check text-primary mr-2 mt-1"></i>Enhance bullet-point structuring</li>
+            <li class="flex items-start"><i class="fas fa-check text-primary mr-2 mt-1"></i>Listing compliance and policy checks</li>
+          </ul>
+        </div>
+
+        <div class="card-border rounded-xl p-6 will-fade">
+          <div class="w-14 h-14 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
+            <i class="fas fa-chart-line text-accent text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">E-commerce SEO</h3>
+          <p class="text-slate-600 mb-4">Boost your product visibility and rankings with strategic SEO implementation.</p>
+          <ul class="text-slate-600 space-y-2">
+            <li class="flex items-start"><i class="fas fa-check text-secondary mr-2 mt-1"></i>SEO competitor analysis</li>
+            <li class="flex items-start"><i class="fas fa-check text-secondary mr-2 mt-1"></i>On-page optimization</li>
+            <li class="flex items-start"><i class="fas fa-check text-secondary mr-2 mt-1"></i>Performance tracking</li>
+            <li class="flex items-start"><i class="fas fa-check text-secondary mr-2 mt-1"></i>Technical SEO improvements</li>
+            <li class="flex items-start"><i class="fas fa-check text-secondary mr-2 mt-1"></i>Search intent alignment</li>
+            <li class="flex items-start"><i class="fas fa-check text-secondary mr-2 mt-1"></i>Content gap analysis</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8 text-center will-fade">
+        <a href="#contact" class="text-primary font-semibold inline-flex items-center gap-2 hover:underline">Discuss your specific needs <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="py-20 bg-slate-50">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-12 will-fade">
+        <h2 class="text-3xl font-bold">My <span class="text-primary">Skills</span></h2>
+        <p class="text-slate-600 mt-3 max-w-2xl mx-auto">Comprehensive skill set for e-commerce success</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-white rounded-xl p-6 shadow-sm will-fade">
+          <h3 class="text-xl font-semibold mb-6 text-primary border-b pb-2">Platform Expertise</h3>
+          <div class="flex flex-wrap">
+            <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full mr-2 mb-2">Ebay</span>
+            <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full mr-2 mb-2">Amazon</span>
+            <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full mr-2 mb-2">Shopify</span>
+            <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full mr-2 mb-2">Ebay</span>
+            <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full mr-2 mb-2">Walmart</span>
+            <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full mr-2 mb-2">Zik Analytics</span>
+            <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full mr-2 mb-2">Helium 10</span>
+            <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full mr-2 mb-2">Keppa</span>
+            <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full mr-2 mb-2">AutoDS Tool</span>
+            <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full mr-2 mb-2">SellerAmp</span>
+            <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full mr-2 mb-2">Google Workspace</span>
+            <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full mr-2 mb-2">Figma</span>
+            <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full mr-2 mb-2">Capcut</span>
+            <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full mr-2 mb-2">Chatgpt</span>
+            <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full mr-2 mb-2">Deepseek</span>
+            <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full mr-2 mb-2">Canva</span>
+            <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full mr-2 mb-2">Trello</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-6 shadow-sm will-fade">
+          <h3 class="text-xl font-semibold mb-6 text-secondary border-b pb-2">Technical Skills</h3>
+          <div class="flex flex-wrap">
+            <span class="inline-block bg-green-100 text-green-800 px-3 py-1 rounded-full mr-2 mb-2">Product Listings</span>
+            <span class="inline-block bg-green-100 text-green-800 px-3 py-1 rounded-full mr-2 mb-2"> Dropshipping</span>
+            <span class="inline-block bg-green-100 text-green-800 px-3 py-1 rounded-full mr-2 mb-2">Ecommerce SEO</span>
+            <span class="inline-block bg-green-100 text-green-800 px-3 py-1 rounded-full mr-2 mb-2">Product Research</span>
+            <span class="inline-block bg-green-100 text-green-800 px-3 py-1 rounded-full mr-2 mb-2">Title & Description Optimization</span>
+            <span class="inline-block bg-green-100 text-green-800 px-3 py-1 rounded-full mr-2 mb-2">Editing & Proofreading</span>
+            <span class="inline-block bg-green-100 text-green-800 px-3 py-1 rounded-full mr-2 mb-2">SEO Competitor Analysis</span>
+            <span class="inline-block bg-green-100 text-green-800 px-3 py-1 rounded-full mr-2 mb-2">Quality Assurance</span>
+            <span class="inline-block bg-green-100 text-green-800 px-3 py-1 rounded-full mr-2 mb-2">Data Analytics</span>
+            <span class="inline-block bg-green-100 text-green-800 px-3 py-1 rounded-full mr-2 mb-2">Graphic Design</span>
+            <span class="inline-block bg-green-100 text-green-800 px-3 py-1 rounded-full mr-2 mb-2">Basic Image Enhancement & Video Editing</span>
+            <span class="inline-block bg-green-100 text-green-800 px-3 py-1 rounded-full mr-2 mb-2">Report Writing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 max-w-2xl mx-auto bg-white rounded-xl p-6 shadow-sm will-fade">
+        <h3 class="text-xl font-semibold mb-6 text-accent border-b pb-2">Languages</h3>
+        <div class="flex flex-col md:flex-row justify-around items-center">
+          <div class="text-center mb-4 md:mb-0">
+            <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-2">
+              <span class="text-primary font-bold text-xl">EN</span>
+            </div>
+            <p class="font-medium">English</p>
+            <p class="text-slate-600 text-sm">Conversational</p>
+          </div>
+
+          <div class="text-center">
+            <div class="w-20 h-20 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-2">
+              <span class="text-secondary font-bold text-xl">TL</span>
+            </div>
+            <p class="font-medium">Tagalog</p>
+            <p class="text-slate-600 text-sm">Native or Bilingual</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="py-24 bg-white">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <!-- Section Header -->
+    <div class="text-center mb-12 will-fade">
+      <h2 class="text-3xl md:text-4xl font-bold">
+        My <span class="text-primary">Portfolio</span>
+      </h2>
+      <p class="text-slate-600 mt-3 max-w-2xl mx-auto">
+        Examples of my work and capabilities
+      </p>
+    </div>
+
+    <!-- Projects Wrapper -->
+    <div class="space-y-10">
+
+      <!-- Project 1 -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm card-border will-fade">
+        <div class="grid md:grid-cols-2 gap-6 items-center">
+
+          <div class="relative">
+            <div class="swiper portfolio-swiper">
+              <div class="swiper-wrapper">
+
+                <div class="swiper-slide">
+                  <img 
+                    src="images/alagay sa portfolio na ebay.png"
+                    alt="Ebay Project 1"
+                    class="w-full h-64 object-cover rounded-lg"
+                  >
+                </div>
+
+                <div class="swiper-slide">
+                  <img src="images/shopify store.png" alt="Ebay Project 2" class="w-full h-64 object-cover rounded-lg">
+                </div>
+
+                <div class="swiper-slide">
+                  <img src="images/shopify variants.png" alt="Ebay Project 3" class="w-full h-64 object-cover rounded-lg">
+                </div>
+                <div class="swiper-slide">
+                  <img src="images/alagay sa portfolio na shopify image.png" alt="Ebay Project 3" class="w-full h-64 object-cover rounded-lg">
+                </div>
+
+              </div>
+
+              <!-- Slider Controls -->
+              <div class="absolute left-4 top-1/2 -translate-y-1/2 z-20">
+                <button class="swiper-button-prev" aria-label="Previous">
+                  <i class="fas fa-chevron-left"></i>
+                </button>
+              </div>
+
+              <div class="absolute right-4 top-1/2 -translate-y-1/2 z-20">
+                <button class="swiper-button-next" aria-label="Next">
+                  <i class="fas fa-chevron-right"></i>
+                </button>
+              </div>
+
+              <div class="swiper-pagination mt-3"></div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-xl font-semibold mb-2">Ebay & Shopify Product Listing Optimization</h3>
+            <p class="text-slate-600 mb-4">
+              Improved product listing performance through strategic SEO enhancements and effective content optimization. This resulted in higher search visibility, stronger customer engagement, and a significant boost in conversion rates across e-commerce platforms.
+            </p>
+
+            <div class="flex flex-wrap gap-2">
+              <span class="text-primary bg-primary/10 px-3 py-1 rounded-full text-sm">eBay</span>
+              <span class="text-primary bg-primary/10 px-3 py-1 rounded-full text-sm">Shopify</span>
+              <span class="text-primary bg-primary/10 px-3 py-1 rounded-full text-sm">Product Listing</span>
+
+              <span class="text-secondary bg-secondary/10 px-3 py-1 rounded-full text-sm">SEO</span>
+              <span class="text-secondary bg-secondary/10 px-3 py-1 rounded-full text-sm">Keyword Research</span>
+
+              <span class="text-accent bg-accent/10 px-3 py-1 rounded-full text-sm">Dropshipping</span>
+              <span class="text-accent bg-accent/10 px-3 py-1 rounded-full text-sm">Optimization</span>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm card-border will-fade">
+        <div class="grid md:grid-cols-2 gap-6 items-center">
+
+          <!-- Text Content -->
+          <div class="relative order-2 md:order-1">
+            <h3 class="text-xl font-semibold mb-2">Amazon Product Research</h3>
+            <p class="text-slate-600 mb-4">
+              Conducted comprehensive Amazon product research using data-driven methods to identify profitable opportunities. Evaluated market trends, competition, and demand to pinpoint high-potential products. Delivered insights that helped clients focus on winning items and strengthen their overall sales performance.
+            </p>
+
+            <div class="flex flex-wrap gap-2">
+              <span class="text-primary bg-primary/10 px-3 py-1 rounded-full text-sm">Amazon</span>
+              <span class="text-primary bg-primary/10 px-3 py-1 rounded-full text-sm">Product Research</span>
+              <span class="text-primary bg-primary/10 px-3 py-1 rounded-full text-sm">Helium 10</span>
+
+              <span class="text-secondary bg-secondary/10 px-3 py-1 rounded-full text-sm">Data Analytics</span>
+              <span class="text-secondary bg-secondary/10 px-3 py-1 rounded-full text-sm">Market Trends</span>
+              <span class="text-secondary bg-secondary/10 px-3 py-1 rounded-full text-sm">Product Lead Generation</span>
+
+              <span class="text-accent bg-accent/10 px-3 py-1 rounded-full text-sm">Competitive Analysis</span>
+              <span class="text-accent bg-accent/10 px-3 py-1 rounded-full text-sm">Niche Validation</span>
+            </div>
+          </div>
+
+          <!-- Slider -->
+          <div class="relative order-1 md:order-2">
+            <div class="swiper portfolio-swiper">
+              <div class="swiper-wrapper">
+
+                <div class="swiper-slide">
+                  <img src="images/amazon 2.png" alt="Amazon Project 1" class="w-full h-64 object-cover rounded-lg">
+                </div>
+
+                <div class="swiper-slide">
+                  <img src="images/amazon9.png" alt="Amazon Project 1" class="w-full h-64 object-cover rounded-lg">
+                </div>
+
+                <div class="swiper-slide">
+                  <img src="images/Helium10.png" alt="Amazon Project 2" class="w-full h-64 object-cover rounded-lg">
+                </div>
+
+                <div class="swiper-slide">
+                  <img src="images/amazon spreedsheet.png" alt="Amazon Project 3" class="w-full h-64 object-cover rounded-lg">
+                </div>
+
+              </div>
+
+              <!-- Slider Controls -->
+              <div class="absolute left-4 top-1/2 -translate-y-1/2 z-20">
+                <button class="swiper-button-prev" aria-label="Previous">
+                  <i class="fas fa-chevron-left"></i>
+                </button>
+              </div>
+
+              <div class="absolute right-4 top-1/2 -translate-y-1/2 z-20">
+                <button class="swiper-button-next" aria-label="Next">
+                  <i class="fas fa-chevron-right"></i>
+                </button>
+              </div>
+
+              <div class="swiper-pagination mt-3"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CTA -->
+    <div class="mt-12 text-center will-fade">
+      <p class="text-slate-600 mb-6">Interested in working together?</p>
+
+      <a href="#contact"
+         class="bg-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-primary/90 inline-flex items-center gap-3">
+        <span>Start a Project</span>
+        <i class="fas fa-rocket"></i>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- ABOUT -->
+  <section id="about" class="py-20 bg-slate-50">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row items-center gap-8">
+        <div class="md:w-1/3 flex justify-center will-fade">
+          <div class="relative">
+            <div class="w-64 h-64 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center">
+              <div class="w-60 h-60 bg-white rounded-full flex items-center justify-center overflow-hidden">
+                <img src="images/2x2 image id.jpg" alt="Your Name" class="w-full h-full object-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:w-2/3 will-fade">
+          <h2 class="text-3xl md:text-4xl font-bold mb-6">About <span class="text-primary">Me</span></h2>
+          <p class="text-slate-600 mb-6">
+            <p class="text-slate-600 mb-6">
+            I'm a dedicated E-commerce Product Research and Listing Specialist with experience across eBay, Amazon, and Shopify. I help online sellers grow their businesses by identifying high-potential products, creating SEO-optimized listings, and boosting product visibility through data-driven strategies and engaging visuals. You can view my 
+            <a href="https://drive.google.com/file/d/1wtevYxUdUZ6v2z4EjqwtbU5OtWUHLYtq/view?usp=sharing" target="_blank" 
+              class="relative text-primary font-semibold transition-all duration-300 hover:text-accent hover:scale-105">
+              certificate here
+              <span class="absolute left-0 -bottom-1 w-full h-0.5 bg-accent scale-x-0 transition-transform duration-300 origin-left hover:scale-x-100"></span>
+            </a>.
+            </p>
+
+
+
+          <div class="mb-8 bg-white rounded-xl p-6 shadow-sm card-border">
+            <h3 class="text-xl font-semibold mb-4 text-primary">Education</h3>
+            <div class="flex items-start gap-4">
+              <div class="bg-primary/10 p-3 rounded-lg">
+                <i class="fas fa-graduation-cap text-primary text-xl"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-lg">Marinduque State University</h4>
+                <p class="text-slate-600">Bachelor of Science in Information Technology, Software Development</p>
+                <p class="text-slate-500">Philippines</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-xl font-semibold mb-4">Availability</h3>
+            <div class="flex items-center bg-white rounded-lg p-4 shadow-sm">
+              <div class="w-3 h-3 bg-green-500 rounded-full mr-3"></div>
+              <div>
+                <p class="font-medium">More than 30 hrs/week</p>
+                <p class="text-slate-600 text-sm">Fully available for new projects</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-20 bg-gradient-to-br from-purple-600 to-purple-700">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Let's <span class="text-accent">Work Together</span></h2>
+        <p class="text-white/90 max-w-2xl mx-auto">Ready to boost your e-commerce business? Let's discuss how I can help.</p>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-2xl overflow-hidden md:flex">
+        <div class="md:w-1/2 p-10 text-white" style="background:linear-gradient(180deg,#7c3aed,#5b21b6)">
+          <h3 class="text-2xl font-semibold mb-6">Get In Touch</h3>
+
+          <div class="space-y-5 mb-8">
+            <div class="flex items-center text-white">
+              <i class="fas fa-envelope text-yellow-400 mr-4 text-xl"></i>
+              <span>sienamarkjastine34@gmail.com</span>
+            </div>
+            <div class="flex items-center text-white">
+              <i class="fas fa-dollar-sign text-yellow-400 mr-4 text-xl"></i>
+              <span>$3.00/hr (Introductory Rate)</span>
+            </div>
+            <div class="flex items-center text-white">
+              <i class="fas fa-clock text-yellow-400 mr-4 text-xl"></i>
+              <span>30+ hours/week available</span>
+            </div>
+          </div>
+
+          <div class="pt-6 border-t border-white/20">
+            <h4 class="text-lg font-semibold mb-4">Why Work With Me?</h4>
+            <ul class="space-y-2 text-white">
+              <li class="flex items-start"><i class="fas fa-check text-yellow-400 mr-2 mt-1"></i>Proven expertise in eBay, Amazon & Shopify</li>
+              <li class="flex items-start"><i class="fas fa-check text-yellow-400 mr-2 mt-1"></i>Data-driven product research & competitive analysis</li>
+              <li class="flex items-start"><i class="fas fa-check text-yellow-400 mr-2 mt-1"></i>SEO-optimized listings that convert</li>
+              <li class="flex items-start"><i class="fas fa-check text-yellow-400 mr-2 mt-1"></i>Has background in dropshipping, title & description optimization, and product research tools (Zik Analytics, Helium 10, Keppa)</li>
+              <li class="flex items-start"><i class="fas fa-check text-yellow-400 mr-2 mt-1"></i>Strong attention to quality assurance, reporting, and data analytics for actionable insights</li>
+              
+            </ul>
+          </div>
+        </div>
+
+        <div class="md:w-1/2 p-10 flex flex-col justify-center text-center">
+          <h3 class="text-2xl font-semibold mb-6">Send Me a Message</h3>
+          <p class="mb-6 text-slate-700">Click the button below to start a conversation with me on Messenger:</p>
+
+          <!-- Messenger Button Only -->
+          <a href="https://m.me/jastine.siena.2024" target="_blank"
+             class="mt-6 w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors flex items-center justify-center">
+            <i class="fab fa-facebook-messenger mr-2"></i>
+            Message Me on Messenger
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-white py-12">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+      <div>
+        <a href="#" class="text-2xl font-bold">Mark<span class="text-accent">J</span></a>
+        <p class="text-slate-400 mt-2">E-commerce Product Listing & Research Specialist</p>
+      </div>
+
+      <div class="flex space-x-6">
+        <a href="https://www.facebook.com/jastine.siena.2024" class="text-slate-400 hover:text-white"><i class="fab fa-facebook text-xl"></i></a>
+         <a href="https://www.upwork.com/freelancers/~012bbb5bad3f9de024?mp_source=share" class="text-slate-400 hover:text-white transition-colors duration-300"> <i class="fa-brands fa-upwork text-xl"></i></a>
+        <a href="https://www.onlinejobs.ph/jobseekers/info/2522362" class="text-slate-400 hover:text-white"><i class="fa-solid fa-briefcase"></i></a>
+      </div>
+    </div>
+
+    <div class="border-t border-slate-800 mt-8 pt-8 text-center text-slate-500">
+      <p>&copy; 2025 Mark Jastine S. - E-commerce Virtual Assistant. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Mobile menu toggle (safe)
+    (function(){
+      const btn = document.getElementById('mobile-menu-button');
+      const menu = document.getElementById('mobile-menu');
+      if(btn && menu){
+        btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+      }
+    })();
+
+    // Smooth scrolling (anchors)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+      anchor.addEventListener('click', function(e){
+        const href = this.getAttribute('href');
+        if(!href || href === '#') return;
+        const el = document.querySelector(href);
+        if(el){
+          e.preventDefault();
+          document.getElementById('mobile-menu')?.classList.add('hidden');
+          window.scrollTo({ top: el.offsetTop - 72, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Guard contact form submission (if exists)
+    (function(){
+      const form = document.getElementById('contact-form');
+      if(form){
+        form.addEventListener('submit', function(e){
+          e.preventDefault();
+          alert('Thank you for your message! I will get back to you soon.');
+          this.reset();
+        });
+      }
+    })();
+
+    // Fade-in observer
+    (function(){
+      const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach(en => {
+          if(en.isIntersecting){
+            en.target.classList.add('faded-in');
+            obs.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.will-fade').forEach(el => io.observe(el));
+    })();
+
+    // Initialize Swipers for each portfolio swiper container
+    window.addEventListener('load', () => {
+  document.querySelectorAll('.portfolio-swiper').forEach(container => {
+    const paginationEl = container.querySelector('.swiper-pagination');
+    const prevEl = container.querySelector('.swiper-button-prev');
+    const nextEl = container.querySelector('.swiper-button-next');
+
+    const swiperInstance = new Swiper(container, {
+      loop: true,
+      centeredSlides: true,
+      slidesPerView: 1,
+      spaceBetween: 12,
+      grabCursor: true,
+      speed: 600,
+      autoplay: {
+        delay: 4000,
+        disableOnInteraction: false,
+      },
+      pagination: {
+        el: paginationEl,
+        clickable: true,
+      },
+      navigation: {
+        prevEl: prevEl,
+        nextEl: nextEl,
+      },
+      a11y: true,
+      keyboard: { enabled: true, onlyInViewport: true }
+    });
+
+    // Fix Swiper on mobile when container size changes
+    window.addEventListener('resize', () => {
+      swiperInstance.update();
+    });
+  });
+});
+
+    // Navbar scroll background
+    (function(){
+      const navbar = document.getElementById('navbar');
+      if(!navbar) return;
+      window.addEventListener('scroll', () => {
+        if(window.scrollY > 40) navbar.classList.add('nav-scroll');
+        else navbar.classList.remove('nav-scroll');
+      });
+    })();
+  </script>
+</body>
+</html>
